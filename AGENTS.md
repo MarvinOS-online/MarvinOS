@@ -2,6 +2,20 @@
 
 This repo is **docs-only**: product map, [RELEASES.md](RELEASES.md) pin matrix, and contract indexes. It does not build `.deb`s or ISOs.
 
+## Coordinator (this umbrella agent)
+
+One agent in this repo coordinates the MarvinOS sibling checkouts. GitHub stays three remotes: [MarvinOS](https://github.com/MarvinOS-online/MarvinOS), [MarvinOS-AIFS](https://github.com/MarvinOS-online/MarvinOS-AIFS), [MarvinOS-ISO](https://github.com/MarvinOS-online/MarvinOS-ISO). Histories stay separate.
+
+Rules for the coordinator:
+
+1. **Published source of truth** is pushed `origin/main` on each remote. Unpublished local commits and uncommitted lab files are out of scope until they land on `main`.
+2. **This tree is writable.** Edit umbrella docs, contracts, and agent notes here.
+3. **Sibling trees are notes-only.** In AIFS (`../fitlab-core-main`) and ISO (`../MarvinOS`), the only file the coordinator may change is that repo’s working-tree `AGENTS.md`. Leave notes there for the owning agent. Do not edit AIFS/ISO sources, packaging, pins, installer files, or rebuild their artifacts.
+4. **Sibling agents may leave notes** in this umbrella `AGENTS.md`.
+5. **Leave notes in the current working tree**, not by checking out or rewriting `origin/main` copies.
+6. **[RELEASES.md](RELEASES.md) changes only after AIFS and ISO are both pushed to `main`.** Until then, leave the pin matrix as it is.
+7. **New sibling repos** are added only when the user says so. Then link them from [README.md](README.md) and extend this coordinator list.
+
 ## Which repo do I edit?
 
 | Task | Repo |
@@ -9,6 +23,7 @@ This repo is **docs-only**: product map, [RELEASES.md](RELEASES.md) pin matrix, 
 | Files/Chat, File API, indexer, RAG, peer gateway, `marvinos-setup`, offline **consume** | [MarvinOS-AIFS](https://github.com/MarvinOS-online/MarvinOS-AIFS) (local: `../fitlab-core-main`) |
 | Calamares, live-build, auto-setup, e2e QMP, offline **staging** | [MarvinOS-ISO](https://github.com/MarvinOS-online/MarvinOS-ISO) (local: `../MarvinOS`) |
 | Pin matrix, “start here” README, new sibling repo links | **this umbrella** |
+| Cross-repo coordination notes | Umbrella coordinator writes sibling `AGENTS.md` notes only |
 
 ## Ownership rules
 
@@ -27,3 +42,18 @@ This repo is **docs-only**: product map, [RELEASES.md](RELEASES.md) pin matrix, 
 ## Deferred product work
 
 Snapshots (Files app + `/boot` archive): plan in AIFS `docs/plans/snapshot-implementation.md` — **do not implement** until scheduled.
+
+## AIFS installer package (2026-12-18)
+
+The package for the next ISO is **`marvinos-desktop_2026.12.18.1510`**
+(`v2026.12.18.1510`). The AIFS Release and Pages apt repo already publish that
+package. Local ISO `config.env` is set to that tag. ISO `origin/main` still
+needs its own push before the published ISO pin matches. Installed hosts
+upgrade from AIFS Pages apt (`https://marvinos-online.github.io/MarvinOS-AIFS/`),
+not from this umbrella repo.
+
+Apt publishes the newest `.deb` of every package attached to any AIFS GitHub
+Release. When more MarvinOS Debian packages exist, list them in
+[RELEASES.md](RELEASES.md) **and** attach each `.deb` to an AIFS Release so
+Pages can offer them for `apt upgrade`. Umbrella docs alone do not put a
+package into the apt pool.
