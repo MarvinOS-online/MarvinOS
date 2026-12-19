@@ -33,7 +33,7 @@ A computer without that NVIDIA GPU can still install MarvinOS as a **thin client
 | **ISO parts** | [GitHub stable release](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/tag/stable) · [direct part files](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/download/stable/) |
 | **Join the parts (Linux / macOS)** | [assemble-marvinos-iso.sh](https://github.com/MarvinOS-online/MarvinOS-ISO/raw/main/iso-parts/assemble-marvinos-iso.sh) |
 | **Join the parts (Windows)** | [assemble-marvinos-iso.ps1](https://github.com/MarvinOS-online/MarvinOS-ISO/raw/main/iso-parts/assemble-marvinos-iso.ps1) |
-| **Full download notes** | [ISO download guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md) |
+| **Checksums** | [SHA256SUMS on the stable release](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/download/stable/SHA256SUMS) |
 
 The ISO is about 19 GB. GitHub stores it as ten parts plus a checksum file. Download every `MarvinOS-latest.iso.part*` file and the matching assemble script into one folder, then run:
 
@@ -126,7 +126,6 @@ Technical notes: the Web Console uses port **8444**. Port **8443** is the peer g
 
 ## Install and everyday use
 
-- [Download the ISO](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md)
 - [Install MarvinOS](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Install-MarvinOS.md)
 - [Join a MarvinOS fleet](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Join-MarvinOS-Fleet.md)
 - [MarvinOS User Guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/MarvinOS-User-Guide.md)
@@ -140,76 +139,14 @@ sudo apt upgrade
 
 Apt source: [https://marvinos-online.github.io/MarvinOS-AIFS/](https://marvinos-online.github.io/MarvinOS-AIFS/)
 
-## For developers
+If you are installing only the MarvinOS package on an existing Debian system, follow the [AIFS install guide](https://github.com/MarvinOS-online/MarvinOS-AIFS/blob/main/readme.MD). The current package is [`marvinos-desktop` 2026.12.19.1142](https://github.com/MarvinOS-online/MarvinOS-AIFS/releases/download/v2026.12.19.1142/marvinos-desktop_2026.12.19.1142_amd64.deb).
 
-This GitHub repository is the product map. It records which sibling repo owns each part of MarvinOS, how versions pin together, and where downloads come from. It does not build the desktop package or the installer ISO.
+## Project repositories
 
-### Repositories
-
-| Repo | Role | Clone / browse |
-|---|---|---|
-| **This umbrella** | Product README, release pin matrix, shared contracts | [MarvinOS-online/MarvinOS](https://github.com/MarvinOS-online/MarvinOS) |
-| **AIFS** | Desktop apps (Files/Chat), native stack, `marvinos-desktop` `.deb`, apt-on-Pages | [MarvinOS-online/MarvinOS-AIFS](https://github.com/MarvinOS-online/MarvinOS-AIFS) |
-| **ISO** | Debian Trixie live-build + Calamares; stages the AIFS `.deb` and offline plant | [MarvinOS-online/MarvinOS-ISO](https://github.com/MarvinOS-online/MarvinOS-ISO) |
-
-Future focused apps or components become peer repos under `MarvinOS-online/`, linked from this README.
-
-### Local sibling layout
-
-```text
-playland/
-  MarvinOS-umbrella/     # this repo (optional local name)
-  fitlab-core-main/      # checkout of MarvinOS-AIFS
-  MarvinOS/              # checkout of MarvinOS-ISO
-```
-
-ISO `config.env` expects AIFS at `../fitlab-core-main` by default.
-
-### Current published train
-
-Pins below follow AIFS `origin/main` and ISO `origin/main`. Detail lives in [RELEASES.md](RELEASES.md).
-
-| Channel | Current published value |
+| Repo | What it provides |
 |---|---|
-| **ISO image** | MarvinOS 0.1 `MarvinOS-0.1-trixie-amd64-20261219-151941.iso` |
-| **ISO download** | [Download MarvinOS 0.1](#download-marvinos-01) |
-| **Package baked into that ISO** | `marvinos-desktop` `2026.12.19.0956` |
-| **ISO GitHub fallback pin** | `MARVINOS_AIFS_RELEASE_TAG=v2026.12.18.1510` in ISO `config.env` |
-| **Latest AIFS Release / Pages apt** | `marvinos-desktop` `2026.12.19.1142` (`v2026.12.19.1142`) |
-| **Apt** | `https://marvinos-online.github.io/MarvinOS-AIFS/` |
+| [MarvinOS](https://github.com/MarvinOS-online/MarvinOS) | This product overview and release versions |
+| [MarvinOS-AIFS](https://github.com/MarvinOS-online/MarvinOS-AIFS) | Chat, Files, the AI stack, and package updates |
+| [MarvinOS-ISO](https://github.com/MarvinOS-online/MarvinOS-ISO) | The installer image and install guides |
 
-The ISO bake, the ISO GitHub fallback pin, and day-2 apt are separate channels. After first boot, installed hosts upgrade from AIFS Pages apt.
-
-### How updates work
-
-```text
-AIFS Release (.deb attached)
-    → GitHub Pages apt tree (stable/main)
-    → installed hosts: apt upgrade
-
-ISO first install
-    → published MarvinOS 0.1 image (torrent or GitHub split parts)
-    → Calamares + baked marvinos-desktop + offline plant
-```
-
-- **Ongoing upgrades:** apt from `https://marvinos-online.github.io/MarvinOS-AIFS/`. The `.deb` ships the keyring and `marvinos-aifs.list`. Pages keeps the newest `.deb` of each package name found on any AIFS GitHub Release.
-- **First install / reimage:** download the published ISO. Offline blobs are gitignored (~17 GB); stage with `MARVINOS_OFFLINE_FORCE=1 ./scripts/stage-offline-bundle.sh`.
-- **ISO rebuild pin:** ISO `prepare-installer.sh` prefers the newest sibling `../fitlab-core-main/dist/*.deb`, then `vendor/marvinos-desktop.deb`, then the GitHub Release tag in `config.env`.
-
-Package-only AIFS install: [MarvinOS-AIFS readme](https://github.com/MarvinOS-online/MarvinOS-AIFS/blob/main/readme.MD).
-
-### Ownership
-
-| Change | Owning repo | Required follow-up |
-|---|---|---|
-| Stack, desktop apps, setup scripts, offline consume paths | **AIFS** | Ship a new `.deb` and GitHub Release so apt Pages refreshes. If offline layout, setup exit codes, or license paths change, bump the ISO pin in `config.env` and [RELEASES.md](RELEASES.md). |
-| Calamares, live-build, auto-setup, offline staging | **ISO** | Pin the AIFS tag and restage the plant when the contract changes. Edit AIFS sources only when asked. |
-| Product map, pin matrix, contracts index | **Umbrella** | Update when a release train ships or a new sibling repo appears. |
-
-### Docs for agents
-
-- Umbrella: [AGENTS.md](AGENTS.md)
-- AIFS: `AGENTS.md` in MarvinOS-AIFS
-- ISO: `AGENTS.md` in MarvinOS-ISO
-- Offline consume contract: AIFS `native/bin/offline-bundle-paths.sh`  
-  Summary: [contracts/OFFLINE_LAYOUT.md](contracts/OFFLINE_LAYOUT.md)
+Published versions are listed in [RELEASES.md](RELEASES.md).
