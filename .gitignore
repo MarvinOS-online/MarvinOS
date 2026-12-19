@@ -3,3 +3,7 @@
 *.swp
 .idea/
 .vscode/
+
+# MarvinOS local search sidecars
+**/.*.marvinos.json
+**/*.marvinos.json
