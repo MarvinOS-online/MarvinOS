@@ -9,7 +9,7 @@ Published versions for people installing or updating MarvinOS.
 | **Product** | MarvinOS 0.1 |
 | **Installer image** | `MarvinOS-0.1-trixie-amd64-20261219-151941.iso` |
 | **SHA256** | `ed131644fe86a076789412793f80c2dadf87fe30b5a2f066d02fef4f806e2469` |
-| **Download** | [Torrent, magnet, and GitHub parts](README.md#download-marvinos-01) · [GitHub stable](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/tag/stable) |
+| **Download** | [Torrent, magnet, and GitHub parts](README.md#download-marvinos-01) · [ISO download guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md) · [GitHub stable](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/tag/stable) |
 | **Package on that installer** | `marvinos-desktop` `2026.12.19.0956` |
 | **Current package updates** | `marvinos-desktop` `2026.12.19.1142` |
 | **Update channel** | [MarvinOS apt repository](https://marvinos-online.github.io/MarvinOS-AIFS/) |

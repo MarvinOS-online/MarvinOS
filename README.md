@@ -34,6 +34,7 @@ A computer without that NVIDIA GPU can still install MarvinOS as a **thin client
 | **Join the parts (Linux / macOS)** | [assemble-marvinos-iso.sh](https://github.com/MarvinOS-online/MarvinOS-ISO/raw/main/iso-parts/assemble-marvinos-iso.sh) |
 | **Join the parts (Windows)** | [assemble-marvinos-iso.ps1](https://github.com/MarvinOS-online/MarvinOS-ISO/raw/main/iso-parts/assemble-marvinos-iso.ps1) |
 | **Checksums** | [SHA256SUMS on the stable release](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/download/stable/SHA256SUMS) |
+| **Full download notes** | [ISO download guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md) |
 
 The ISO is about 19 GB. GitHub stores it as ten parts plus a checksum file. Download every `MarvinOS-latest.iso.part*` file and the matching assemble script into one folder, then run:
 
@@ -126,6 +127,7 @@ Technical notes: the Web Console uses port **8444**. Port **8443** is the peer g
 
 ## Install and everyday use
 
+- [Download the ISO](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md)
 - [Install MarvinOS](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Install-MarvinOS.md)
 - [Join a MarvinOS fleet](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Join-MarvinOS-Fleet.md)
 - [MarvinOS User Guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/MarvinOS-User-Guide.md)
