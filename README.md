@@ -2,7 +2,7 @@
 
 Product umbrella for the **MarvinOS** local-AI operating environment.
 
-This repository does **not** build the desktop stack or the installer ISO. It is the map: which sibling repo owns what, how versions pin together, and where apt updates come from.
+This repository does **not** build the desktop stack or the installer ISO. It is the map: which sibling repo owns what, how versions pin together, and where apt updates and ISO downloads come from.
 
 ## Repositories
 
@@ -25,22 +25,49 @@ playland/
 
 ISO `config.env` expects AIFS at `../fitlab-core-main` by default.
 
+## Current published train
+
+Pins below follow AIFS `origin/main` and ISO `origin/main`. Detail lives in [RELEASES.md](RELEASES.md).
+
+| Channel | Current published value |
+|---|---|
+| **ISO image** | MarvinOS 0.1 `MarvinOS-0.1-trixie-amd64-20261219-151941.iso` |
+| **ISO download** | [ISO DOWNLOAD.md](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md) · [GitHub stable](https://github.com/MarvinOS-online/MarvinOS-ISO/releases/tag/stable) |
+| **Package baked into that ISO** | `marvinos-desktop` `2026.12.19.0956` |
+| **ISO GitHub fallback pin** | `MARVINOS_AIFS_RELEASE_TAG=v2026.12.18.1510` in ISO `config.env` |
+| **Latest AIFS Release / Pages apt** | `marvinos-desktop` `2026.12.19.1142` (`v2026.12.19.1142`) |
+| **Apt** | `https://marvinos-online.github.io/MarvinOS-AIFS/` |
+
+The ISO bake, the ISO GitHub fallback pin, and day-2 apt are separate channels. After first boot, installed hosts upgrade from AIFS Pages apt.
+
 ## How updates work
 
 ```text
-AIFS Release (.deb)
+AIFS Release (.deb attached)
     → GitHub Pages apt tree (stable/main)
-    → installed hosts: apt upgrade marvinos-desktop
+    → installed hosts: apt upgrade
 
-AIFS Release (.deb) + offline plant contract
-    → ISO prepare-installer pins tag
-    → live ISO / Calamares first install
+ISO first install
+    → published MarvinOS 0.1 image (torrent or GitHub split parts)
+    → Calamares + baked marvinos-desktop + offline plant
 ```
 
 - **Ongoing upgrades** on installed machines: apt from  
   `https://marvinos-online.github.io/MarvinOS-AIFS/`  
-  (keyring + `marvinos-aifs.list` ship in the `.deb`).
-- **First install / reimage**: ISO pins a known-good AIFS Release tag (see [RELEASES.md](RELEASES.md)). Offline blobs are **not** in git (~17 GB); stage with `MARVINOS_OFFLINE_FORCE=1 ./scripts/stage-offline-bundle.sh`.
+  (keyring + `marvinos-aifs.list` ship in the `.deb`). Pages keeps the newest `.deb` of each package name found on any AIFS GitHub Release.
+- **First install / reimage**: download the published ISO. Canonical steps, SHA256, torrent, and GitHub parts: ISO [`docs/DOWNLOAD.md`](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md). Offline blobs are **not** in git (~17 GB); stage with `MARVINOS_OFFLINE_FORCE=1 ./scripts/stage-offline-bundle.sh`.
+- **ISO rebuild pin**: ISO `prepare-installer.sh` prefers the newest sibling `../fitlab-core-main/dist/*.deb`, then `vendor/marvinos-desktop.deb`, then the GitHub Release tag in `config.env`.
+
+## Install and use
+
+Followable ISO docs:
+
+- [Download the ISO](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md)
+- [Install MarvinOS](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Install-MarvinOS.md)
+- [Join a MarvinOS fleet](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/Join-MarvinOS-Fleet.md)
+- [MarvinOS User Guide](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/user/MarvinOS-User-Guide.md)
+
+AIFS install (package-only, apt, or Release `.deb`): [MarvinOS-AIFS readme](https://github.com/MarvinOS-online/MarvinOS-AIFS/blob/main/readme.MD). Web Console is `https://<host>:8444/`; port `8443` is the peer gateway.
 
 ## Ownership (do not cross-edit silently)
 

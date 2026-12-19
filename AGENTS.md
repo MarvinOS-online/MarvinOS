@@ -34,26 +34,26 @@ Rules for the coordinator:
 
 ## Before cutting an ISO
 
-1. Read [RELEASES.md](RELEASES.md) current pin.
-2. Confirm AIFS Release asset exists for that tag (or local `fitlab-core-main/dist/` matches).
-3. Restage offline plant if schema changed (`MARVINOS_OFFLINE_FORCE=1`).
+1. Read [RELEASES.md](RELEASES.md) current pin. Keep ISO bake, ISO `config.env` fallback, and Pages apt as separate fields when they differ.
+2. Confirm the AIFS package the ISO will bake is identified. ISO `prepare-installer.sh` prefers newest sibling `../fitlab-core-main/dist/*.deb`, then `vendor/marvinos-desktop.deb`, then the GitHub Release tag in `config.env`.
+3. Restage offline plant if schema changed (`MARVINOS_OFFLINE_FORCE=1`). `nvidia/debs/` must satisfy the `nvidia-open` closure in [contracts/OFFLINE_LAYOUT.md](contracts/OFFLINE_LAYOUT.md).
 4. Assert guest `OLLAMA_LLAMA_SERVER=yes` / `test -x /usr/local/lib/ollama/llama-server` when schema is `ollama-full-runtime-1`.
 
 ## Deferred product work
 
 Snapshots (Files app + `/boot` archive): plan in AIFS `docs/plans/snapshot-implementation.md` — **do not implement** until scheduled.
 
-## AIFS installer package (2026-12-18)
+## Published train (2026-12-19)
 
-The package for the next ISO is **`marvinos-desktop_2026.12.18.1510`**
-(`v2026.12.18.1510`). The AIFS Release and Pages apt repo already publish that
-package. Local ISO `config.env` is set to that tag. ISO `origin/main` still
-needs its own push before the published ISO pin matches. Installed hosts
-upgrade from AIFS Pages apt (`https://marvinos-online.github.io/MarvinOS-AIFS/`),
-not from this umbrella repo.
+AIFS `origin/main` and ISO `origin/main` are both pushed. Umbrella pins now follow those remotes:
 
-Apt publishes the newest `.deb` of every package attached to any AIFS GitHub
-Release. When more MarvinOS Debian packages exist, list them in
-[RELEASES.md](RELEASES.md) **and** attach each `.deb` to an AIFS Release so
-Pages can offer them for `apt upgrade`. Umbrella docs alone do not put a
-package into the apt pool.
+- Published ISO: MarvinOS 0.1 `MarvinOS-0.1-trixie-amd64-20261219-151941.iso` ([DOWNLOAD.md](https://github.com/MarvinOS-online/MarvinOS-ISO/blob/main/docs/DOWNLOAD.md), GitHub `stable`).
+- Package baked into that ISO: `marvinos-desktop` `2026.12.19.0956` (ISO `docs/DOWNLOAD.md` / `e2e-verify-guest.sh`). That build is not an AIFS GitHub Release.
+- ISO `config.env` GitHub fallback: `v2026.12.18.1510`.
+- Latest AIFS Release and Pages apt: `marvinos-desktop` `2026.12.19.1142` (`v2026.12.19.1142`).
+
+Installed hosts upgrade from AIFS Pages apt (`https://marvinos-online.github.io/MarvinOS-AIFS/`), not from this umbrella repo.
+
+Apt publishes the newest `.deb` of every package attached to any AIFS GitHub Release. When more MarvinOS Debian packages exist, list them in [RELEASES.md](RELEASES.md) **and** attach each `.deb` to an AIFS Release so Pages can offer them for `apt upgrade`. Umbrella docs alone do not put a package into the apt pool.
+
+AIFS `origin/main` Web Console is port **8444**; port **8443** is the peer gateway.

@@ -25,9 +25,12 @@ ISO agents stage; AIFS agents consume. Both must match. Schema bumps are recorde
 | `pip-wheels/` | Wheels (exact dirname; include setuptools/wheel/build for sdists) |
 | `vision/` | YuNet / SFace / CLIP ONNX |
 | `whisper/` | `models--Systran--faster-whisper-small/` HF cache tree |
-| `nvidia/debs/` | `nvidia-open` + dependency closure (optional keyring) |
+| `nvidia/` | Proprietary `.run` for Maxwell/Pascal/Volta, plus `nvidia/debs/` |
+| `nvidia/debs/` | Usable `nvidia-open` closure: `nvidia-open_*.deb`, `nvidia-kernel-open-dkms_*.deb`, `firmware-nvidia-gsp_*.deb` or `nvidia-firmware_*.deb`, `nvidia-installer-cleanup_*.deb` or `nvidia-kernel-support_*.deb`, `libcuda1_*.deb` or `libnvidia-compute-*.deb`, `libxnvctrl0_*.deb`. Optional `cuda-keyring_*.deb`. |
 | `piper/` | Voices (also mirrored under DATA_ROOT) |
 | `licenses/` | AGPL, AS-IS, NVIDIA Driver + CUDA/cuDNN EULAs, notices |
+
+Also searched for nvidia debs: `/var/cache/marvinos/nvidia/debs/`.
 
 ## Git policy
 
